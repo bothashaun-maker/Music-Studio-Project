@@ -23,12 +23,12 @@
    Only the small app wheels get fetched, once.
 2. **Generator sessions with the rebuilt dataset run fully offline** — no models, no
    GitHub fetch, no package downloads. Only the Cloudflare link uses the network.
-   With your OLD dataset attached, everything still works; it just fetches the small
+   With your OLD dataset attached, everything still works. It just fetches the small
    app set from PyPI (with one clear line explaining it).
 3. **The canvas node chain now passes the engine itself** between nodes, and the whole
    chain (Run Context → Load Engine → Style/Lyrics → Plan Score → Song Tokens →
-   Acoustic Synthesis → VAE Decode → Save Song) is now **executed in tests**, not just
-   read. That is how this crash class gets caught before it reaches you.
+   Acoustic Synthesis → VAE Decode → Save Song) is now **executed in tests** rather
+   than only read. That is how this crash class gets caught before it reaches you.
 4. Extra hardening: the engine lock works with any launch style, a stale `plan.json`
    checksum conflict was removed, and pip prints exactly what is happening and why.
 
@@ -41,7 +41,7 @@ download-only-the-gap wheel logic, and a fully offline resolution check.
 1. Download `FULL-CHAT-AND-ALL-FILES.zip` (or `yue2-music-revision-16.zip`).
 2. Kaggle → import the new `yue2-build-kaggle-assets.ipynb` → **Add Input → your
    existing yue2-assets dataset** → Internet ON, no GPU → **Save Version → Save & Run
-   All** → wait for `COMPLETE` (your models are copied, not downloaded; this run is
+   All** → wait for `COMPLETE` (your models are copied, not downloaded. This run is
    short). Then attach the new saved output in your music notebook instead of the old
    dataset.
 3. Kaggle → delete the old YuE2 notebook → **File → Import Notebook** →

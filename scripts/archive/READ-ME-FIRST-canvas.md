@@ -1,4 +1,4 @@
-# 🎛️ Song Timestamp Studio — ComfyUI canvas — READ ME FIRST
+# 🎛️ Song Timestamp Studio: ComfyUI canvas: READ ME FIRST
 
 **v2.0 — big-song upload fix.** The little "choose file to upload" button on the old
 node 1 died on big songs over the Cloudflare link (*Upload failed: Fetch timeout*) —
@@ -17,7 +17,7 @@ directly. No web-app wrapper. The canvas is also under ComfyUI's **Workflows** m
 2. kaggle.com → **Create → New Notebook** → **File → Import Notebook** → upload it.
 3. Settings (right panel):
    - **Internet → ON** (once, for the tools + Whisper models).
-   - **Accelerator → None** is perfect (CPU — no GPU hours burned; a T4 also works).
+   - **Accelerator → None** is perfect (CPU — no GPU hours burned, and a T4 also works).
 4. Press **Run All** (or run the single cell). Wait for the links.
 
 ## Every song (2 minutes)
@@ -25,8 +25,8 @@ directly. No web-app wrapper. The canvas is also under ComfyUI's **Workflows** m
 1. Click the ☁️ **Canvas** link — the graph opens directly.
 2. **Get your song in** — the cell prints a second link: **📤 Upload songs**. Open it
    once per song:
-   - **Drop the song file** (WAV / FLAC / MP3, up to 2 GB) — you get a progress bar;
-     it sends the song in small pieces with automatic retries, so a slow link cannot
+   - **Drop the song file** (WAV / FLAC / MP3, up to 2 GB) — you get a progress bar.
+     It sends the song in small pieces with automatic retries, so a slow link cannot
      kill it. Keep the tab open until 100%.
    - or paste a **link** — the Kaggle machine downloads it at full speed.
    - or press **Import** for a song already on Kaggle (YuE2 render from the same
@@ -35,7 +35,7 @@ directly. No web-app wrapper. The canvas is also under ComfyUI's **Workflows** m
 3. **Lyrics & Options** — paste the lyrics exactly as sung, one line per row. Keep your
    `[Verse]` / `[Chorus]` tags → they become YouTube chapters + REAPER regions.
    *Leave it empty to auto-transcribe instead.*
-4. Press **▶ Run**. **Align Lyrics** shows the match rate; **Export All** lists every
+4. Press **▶ Run**. **Align Lyrics** shows the match rate. **Export All** lists every
    file with a per-line confidence grade.
 5. Grab everything from **Kaggle Output** → `timestamp_studio/<song>_timestamps/`
    (8 formats + one ZIP with all of it).
@@ -71,11 +71,11 @@ clear mixes. Word-level karaoke timing is not included.
 | Symptom | Fix |
 |---|---|
 | **Upload failed: Fetch timeout** | That was the old single-shot button — it's gone in v2.0. Use the **📤 Upload songs** link: pieces + auto-retry + progress bar. Finished pieces are kept, so re-picking the file continues where it stopped. |
-| Upload stuck | keep the tab open; it retries itself. If the internet dropped completely, pick the file again. |
+| Upload stuck | keep the tab open, it retries itself. If the internet dropped completely, pick the file again. |
 | Song over 100 MB | fine — up to 2 GB (the server limit was raised from 100 MB). |
-| New song not in the list | the canvas tab refreshes by itself; if not, reload the canvas tab (F5). |
-| First Run slow | Whisper models are pre-cached by the setup cell; otherwise one download (~150–500 MB). |
-| 🔴 Low match % | model `small`; vocal isolation ON; check Language. |
+| New song not in the list | the canvas tab refreshes by itself. If not, reload the canvas tab (F5). |
+| First Run slow | Whisper models are pre-cached by the setup cell. Otherwise one download (~150–500 MB). |
+| 🔴 Low match % | model `small`, vocal isolation ON, and check Language. |
 | All times early/late | Nudge node → offset → Run again. |
 | No chapters | add `[Verse]` / `[Chorus]` tags to the lyrics. |
 | REAPER CSV won't import | drag into the Region/Marker Manager window, not the timeline. |

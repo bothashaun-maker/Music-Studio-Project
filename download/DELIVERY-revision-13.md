@@ -1,4 +1,4 @@
-# Delivery — Music revision 13 (canvas v2.0 big-song upload fix) — 2026-11-04
+# Delivery: Music revision 13 (canvas v2.0 big-song upload fix) — 2026-11-04
 
 ## What you asked for
 "Ag nee man. DO NOT SEND ME UP AND DOWN. GET THIS FIXED. YOU HAVE ONE MORE TRY."
@@ -49,7 +49,7 @@ ComfyUI's built-in upload button sends the whole song as ONE request:
 
 ---
 
-# Hotfix addendum — YuE2 music notebook wheelhouse self-heal — 2026-11-04 (later)
+# Hotfix addendum: YuE2 music notebook wheelhouse self-heal — 2026-11-04 (later)
 
 ## What broke on Kaggle (your paste)
 The music notebook crashed during setup:
